@@ -1,0 +1,81 @@
+{
+  "name": "@klaudestudio/springs",
+  "version": "0.1.0",
+  "description": "SwiftUI's springs (.smooth, .snappy, .bouncy, spring(duration:bounce:)) for the web: CSS linear() easings, Web Animations timing and Motion transitions, matched to Apple's Spring to machine precision. Zero dependencies.",
+  "keywords": [
+    "swiftui",
+    "ios",
+    "apple",
+    "apple-design",
+    "spring",
+    "springs",
+    "spring-animation",
+    "easing",
+    "css-linear",
+    "linear-easing",
+    "motion",
+    "framer-motion",
+    "web-animations",
+    "animation"
+  ],
+  "homepage": "https://kit.klaude.studio/springs",
+  "bugs": {
+    "url": "https://github.com/klaudestudio/springs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/klaudestudio/springs.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Klaude Studio",
+    "url": "https://x.com/briedbotato"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/springs.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./springs.css": "./dist/springs.css",
+    "./SKILL.md": "./SKILL.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/css.mjs",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "size": "node scripts/size.mjs",
+    "prepublishOnly": "pnpm build && pnpm test && pnpm typecheck && pnpm size"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "motion": "^12.0.0",
+    "terser": "^5.51.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "publishConfig": {
+    "access": "public"
+  }
+}
